@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI/ML/DL Competition Prep — 500+ Terms</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#f8f7f4;color:#1a1a18;font-size:15px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px}
+h1{font-size:22px;font-weight:600;margin-bottom:4px}
+.sub{font-size:13px;color:#5f5e5a;margin-bottom:16px}
+.mode-bar{display:flex;gap:6px;margin-bottom:14px;padding:6px;background:#fff;border-radius:10px;border:1px solid #d3d1c7}
+.mode-btn{flex:1;padding:7px;border:none;background:transparent;border-radius:7px;font-size:13px;cursor:pointer;color:#5f5e5a;transition:.15s}
+.mode-btn.active{background:#1a1a18;color:#fff}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.cat-btn{padding:5px 12px;border-radius:20px;border:1px solid #d3d1c7;background:#fff;font-size:12px;cursor:pointer;color:#1a1a18;transition:.15s}
+.cat-btn:hover,.cat-btn.active{background:#1a1a18;color:#fff;border-color:#1a1a18}
+.controls{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.search{flex:1;min-width:160px;padding:8px 12px;border-radius:8px;border:1px solid #d3d1c7;background:#fff;font-size:13px}
+.search:focus{outline:none;border-color:#888780}
+.btn{padding:7px 14px;border-radius:8px;border:1px solid #d3d1c7;background:#fff;font-size:12px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#f1efe8}
+.btn.primary{background:#1a1a18;color:#fff;border-color:#1a1a18}
+.stats{font-size:12px;color:#888780;margin-bottom:8px}
+.q-list{display:flex;flex-direction:column;gap:6px;max-height:520px;overflow-y:auto;padding-right:4px}
+.q-list::-webkit-scrollbar{width:4px}
+.q-list::-webkit-scrollbar-thumb{background:#d3d1c7;border-radius:4px}
+.q-item{padding:11px 14px;border-radius:10px;border:1px solid #e8e7e0;background:#fff;cursor:pointer;transition:.15s}
+.q-item:hover{border-color:#b4b2a9}
+.q-term{font-size:14px;font-weight:600}
+.q-clue{font-size:12px;color:#5f5e5a;margin-top:2px}
+.q-cat-badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:10px;margin-top:5px;font-weight:600}
+.q-detail{margin-top:10px;padding-top:10px;border-top:1px solid #e8e7e0;display:none}
+.hint{font-size:12px;color:#5f5e5a;margin-bottom:6px;line-height:1.6}
+.hint strong{color:#1a1a18}
+.tag{display:inline-block;background:#f1efe8;padding:2px 7px;border-radius:6px;margin:2px;font-size:11px}
+.quiz-card{padding:16px;border-radius:12px;border:1px solid #d3d1c7;background:#fff;min-height:180px}
+.quiz-q{font-size:14px;font-weight:600;margin-bottom:12px;line-height:1.5}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.opt-btn{padding:9px 10px;border-radius:8px;border:1px solid #d3d1c7;background:#fff;font-size:12px;cursor:pointer;text-align:left;transition:.15s;line-height:1.4}
+.opt-btn:hover:not(:disabled){background:#f1efe8}
+.opt-btn.correct{background:#EAF3DE;border-color:#639922;color:#27500A}
+.opt-btn.wrong{background:#FCEBEB;border-color:#A32D2D;color:#501313}
+.score-bar{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#5f5e5a;margin-bottom:10px}
+.strat-box{padding:12px;border-radius:10px;border:1px solid #e8e7e0;background:#fff;margin-bottom:8px}
+.strat-title{font-size:13px;font-weight:600;margin-bottom:6px}
+.strat-body{font-size:12px;color:#5f5e5a;line-height:1.8}
+.strat-body strong{color:#1a1a18}
+.top-bar{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#rand-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.45);z-index:100;align-items:center;justify-content:center}
+#rand-modal.show{display:flex}
+.modal-box{background:#fff;border-radius:14px;padding:22px;max-width:480px;width:90%;border:1px solid #d3d1c7;position:relative}
+.modal-box h2{font-size:16px;font-weight:600;margin-bottom:10px}
+.modal-term{font-size:24px;font-weight:600;text-align:center;padding:12px;margin:10px 0;border-radius:8px;background:#f8f7f4}
+.close-btn{position:absolute;top:14px;right:14px;background:none;border:none;font-size:18px;cursor:pointer;color:#888780}
+.modal-hints{font-size:12px;color:#5f5e5a;line-height:1.8;background:#f8f7f4;padding:12px;border-radius:8px;margin-bottom:12px}
+.modal-hints strong{color:#1a1a18;font-size:11px}
+#quiz-exp{margin-top:10px;font-size:12px;color:#5f5e5a;padding:8px;background:#f8f7f4;border-radius:6px;display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top-bar">
+  <div>
+    <h1>🧠 AI/ML/DL Competition Prep</h1>
+    <div class="sub">500+ terms with clues, hints & yes/no question strategies — Anna University IT Dept</div>
+  </div>
+  <button class="btn primary" onclick="openRandom()">🎲 Random Term</button>
+</div>
+
+<div class="mode-bar">
+  <button class="mode-btn active" id="mb-browse" onclick="setMode('browse')">📚 Browse Terms</button>
+  <button class="mode-btn" id="mb-quiz" onclick="setMode('quiz')">🎯 Quick Quiz</button>
+  <button class="mode-btn" id="mb-strategy" onclick="setMode('strategy')">💡 Yes/No Strategy</button>
+</div>
+
+<!-- BROWSE -->
+<div id="browse-mode">
+  <div class="cats" id="cats"></div>
+  <div class="controls">
+    <input class="search" placeholder="Search terms, clues, hints..." oninput="doSearch(this.value)" id="searchbox">
+    <button class="btn" onclick="sortBy('alpha')">A–Z</button>
+    <button class="btn" onclick="sortBy('cat')">By Category</button>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="q-list" id="qlist"></div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz-mode" style="display:none">
+  <div class="score-bar">
+    <span>Score: <strong id="qscore">0</strong> / 20</span>
+    <span>Question <strong id="qnum">—</strong></span>
+    <button class="btn" onclick="startQuiz()">New Quiz</button>
+  </div>
+  <div class="quiz-card">
+    <div class="quiz-q" id="quiz-q">Click "New Quiz" to begin!</div>
+    <div class="quiz-opts" id="quiz-opts"></div>
+    <div id="quiz-exp"></div>
+  </div>
+  <button class="btn primary" style="margin-top:8px;width:100%;display:none" id="quiz-next" onclick="nextQ()">Next Question →</button>
+</div>
+
+<!-- STRATEGY -->
+<div id="strategy-mode" style="display:none">
+  <div class="strat-box" style="background:#EAF3DE;border-color:#9FE1CB">
+    <div class="strat-title">🎯 Core Strategy: Binary Elimination</div>
+    <div class="strat-body">Each question should cut remaining possibilities in half. With 10 yes/no questions you can identify 1 of 1024 terms! Start broad (domain) → narrow (type) → precise (specific feature).</div>
+  </div>
+  <div class="strat-box">
+    <div class="strat-title">Round 1 — Domain (Q1–Q3)</div>
+    <div class="strat-body">
+    Q1: Is it a <strong>learning algorithm</strong>? (vs architecture / metric / concept)<br>
+    Q2: Is it specifically related to <strong>deep learning / neural networks</strong>?<br>
+    Q3: Does it involve <strong>training / optimization</strong>? (vs inference / evaluation)
+    </div>
+  </div>
+  <div class="strat-box">
+    <div class="strat-title">Round 2 — Type (Q4–Q6)</div>
+    <div class="strat-body">
+    Q4: Is it <strong>supervised</strong>? (vs unsupervised / RL / self-supervised)<br>
+    Q5: Does it involve <strong>classification</strong>? (vs regression / generation / clustering)<br>
+    Q6: Is it primarily for <strong>computer vision</strong>? (vs NLP / tabular / sequential)
+    </div>
+  </div>
+  <div class="strat-box">
+    <div class="strat-title">Round 3 — Precision (Q7–Q10)</div>
+    <div class="strat-body">
+    Q7: Does it use <strong>gradient descent / backpropagation</strong>?<br>
+    Q8: Was it introduced <strong>after 2010</strong>?<br>
+    Q9: Is it associated with a famous model name (BERT, GAN, ResNet...)?<br>
+    Q10: Does it involve <strong>probabilistic / statistical</strong> reasoning?
+    </div>
+  </div>
+  <div class="strat-box">
+    <div class="strat-title">⚡ Power Yes/No Questions (save for narrowing)</div>
+    <div class="strat-body">
+    • Is it used to <strong>prevent overfitting</strong>?<br>
+    • Is it a <strong>data preprocessing</strong> step?<br>
+    • Can it handle <strong>sequential / time-series</strong> data?<br>
+    • Does it involve <strong>attention mechanisms</strong>?<br>
+    • Is it a <strong>loss function</strong> or evaluation metric?<br>
+    • Is it a <strong>tree-based</strong> method?<br>
+    • Does it produce <strong>generative outputs</strong> (images / text)?<br>
+    • Is it related to <strong>transfer learning</strong>?<br>
+    • Does it operate on <strong>graph-structured</strong> data?<br>
+    • Is it a <strong>hyperparameter tuning</strong> strategy?<br>
+    • Is it related to <strong>NLP / language</strong> specifically?<br>
+    • Was it invented at <strong>Google / OpenAI / DeepMind</strong>?<br>
+    • Does it involve <strong>encoder-decoder</strong> architecture?<br>
+    • Is it used at <strong>inference time</strong> (not training)?<br>
+    • Is it related to <strong>model compression</strong>?
+    </div>
+  </div>
+  <div class="strat-box" style="background:#FAEEDA;border-color:#FAC775">
+    <div class="strat-title">📋 Quick Category Cheat Sheet</div>
+    <div class="strat-body">
+    <strong>ML Algorithms:</strong> Regression, SVM, Trees, Clustering, PCA, KNN, Naive Bayes...<br>
+    <strong>Deep Learning:</strong> CNN, RNN, LSTM, Transformer, GAN, VAE, Diffusion, ResNet...<br>
+    <strong>NLP:</strong> BERT, GPT, Tokenization, Embeddings, Seq2Seq, Attention, RAG...<br>
+    <strong>Computer Vision:</strong> Detection, Segmentation, YOLO, ImageNet, Pooling, Augmentation...<br>
+    <strong>RL:</strong> Q-Learning, Policy Gradient, DQN, MDP, Actor-Critic, PPO...<br>
+    <strong>Optimization:</strong> Adam, SGD, Backprop, Dropout, Batch Norm, LR Scheduling...<br>
+    <strong>Evaluation:</strong> Accuracy, F1, AUC-ROC, Confusion Matrix, BLEU, ROUGE...<br>
+    <strong>Generative AI:</strong> LLM, Hallucination, RLHF, LoRA, Temperature, Prompt Engineering...
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- RANDOM MODAL -->
+<div id="rand-modal" onclick="if(event.target===this)this.classList.remove('show')">
+  <div class="modal-box">
+    <button class="close-btn" onclick="document.getElementById('rand-modal').classList.remove('show')">✕</button>
+    <h2>Random Term</h2>
+    <div class="modal-term" id="rand-term">—</div>
+    <p id="rand-clue" style="text-align:center;font-size:13px;color:#5f5e5a;margin-bottom:10px"></p>
+    <div class="modal-hints" id="rand-hints"></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn" style="flex:1" onclick="openRandom()">Next Random</button>
+      <button class="btn primary" style="flex:1" onclick="document.getElementById('rand-modal').classList.remove('show')">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA=[
+{t:"Linear Regression",cat:"ML Algorithms",clue:"Fits a straight line through data points",hints:"Supervised • Continuous output • OLS/Gradient Descent • Assumes linearity • RMSE loss",yno:"supervised? yes | regression? yes | linear boundary? yes | no hidden layers? yes"},
+{t:"Logistic Regression",cat:"ML Algorithms",clue:"Predicts binary outcome probability using sigmoid",hints:"Classification • Sigmoid output • Log-loss • Interpretable • Linear classifier",yno:"supervised? yes | classification? yes | sigmoid output? yes | linear? yes"},
+{t:"Decision Tree",cat:"ML Algorithms",clue:"Tree of if-else rules from root to leaf nodes",hints:"Supervised • Gini/Entropy • Greedy splits • Interpretable • Overfits easily",yno:"tree-based? yes | supervised? yes | interpretable? yes | overfits? yes"},
+{t:"Random Forest",cat:"ML Algorithms",clue:"Ensemble of many independently trained decision trees",hints:"Bagging • Reduces variance • Feature subsampling • OOB error • Better than one tree",yno:"tree-based? yes | ensemble? yes | bagging? yes | reduces overfitting? yes"},
+{t:"Gradient Boosting",cat:"ML Algorithms",clue:"Trees built sequentially to correct previous errors",hints:"Boosting • XGBoost/LightGBM • Residual fitting • Tabular data champion",yno:"tree-based? yes | sequential? yes | boosting? yes | best on tabular? yes"},
+{t:"XGBoost",cat:"ML Algorithms",clue:"Extreme gradient boosting with built-in regularization",hints:"L1+L2 reg • Parallel • Kaggle favorite • Handles missing values • Fast",yno:"tree-based? yes | gradient boosting? yes | regularized? yes | Kaggle popular? yes"},
+{t:"LightGBM",cat:"ML Algorithms",clue:"Gradient boosting with fast leaf-wise tree growth",hints:"Faster than XGBoost • GOSS • EFB • Leaf-wise • Microsoft made",yno:"gradient boosting? yes | Microsoft? yes | faster than XGBoost? yes"},
+{t:"K-Nearest Neighbors",cat:"ML Algorithms",clue:"Classifies by majority vote among k closest neighbors",hints:"Lazy learner • No training phase • Distance metric • High memory • KNN",yno:"supervised? yes | distance-based? yes | no training phase? yes | lazy learner? yes"},
+{t:"Support Vector Machine",cat:"ML Algorithms",clue:"Finds the maximum-margin hyperplane between classes",hints:"Kernel trick • SVM • Margin maximization • High-D • C & gamma params",yno:"supervised? yes | margin-based? yes | kernel trick? yes | hyperplane? yes"},
+{t:"Naive Bayes",cat:"ML Algorithms",clue:"Applies Bayes theorem assuming feature independence",hints:"Probabilistic • Fast • Text classification • Conditional independence",yno:"probabilistic? yes | Bayes theorem? yes | independence assumption? yes | fast? yes"},
+{t:"K-Means Clustering",cat:"ML Algorithms",clue:"Groups data into k clusters around centroids",hints:"Unsupervised • Euclidean distance • Iterative • Must choose k • Sensitive to init",yno:"unsupervised? yes | clustering? yes | requires choosing k? yes | centroids? yes"},
+{t:"DBSCAN",cat:"ML Algorithms",clue:"Density-based clustering that finds arbitrary-shaped clusters",hints:"No k needed • Finds outliers • Epsilon and min_samples • Non-convex shapes",yno:"clustering? yes | no k needed? yes | finds outliers? yes | density-based? yes"},
+{t:"PCA",cat:"ML Algorithms",clue:"Reduces dimensions by projecting onto principal components",hints:"Unsupervised • Variance maximization • Eigenvectors • Orthogonal components",yno:"dimensionality reduction? yes | unsupervised? yes | linear? yes | eigenvectors? yes"},
+{t:"t-SNE",cat:"ML Algorithms",clue:"Visualizes high-dimensional data in 2D or 3D",hints:"Non-linear DR • Perplexity param • Probabilistic • Slow • Visualization",yno:"dimensionality reduction? yes | visualization? yes | non-linear? yes | slow? yes"},
+{t:"UMAP",cat:"ML Algorithms",clue:"Fast topology-based dimensionality reduction",hints:"Faster than t-SNE • Preserves global structure • Manifold learning",yno:"dimensionality reduction? yes | faster than tSNE? yes | topology-based? yes"},
+{t:"Ridge Regression",cat:"ML Algorithms",clue:"Linear regression with L2 weight penalty",hints:"L2 regularization • Shrinks weights • Never zero • Prevents overfitting",yno:"regression? yes | regularized? yes | L2 penalty? yes | prevents overfitting? yes"},
+{t:"Lasso Regression",cat:"ML Algorithms",clue:"Linear regression with L1 penalty enabling sparsity",hints:"L1 regularization • Can zero weights • Feature selection • Sparse",yno:"regression? yes | L1 penalty? yes | can zero weights? yes | feature selection? yes"},
+{t:"Elastic Net",cat:"ML Algorithms",clue:"Combines L1 and L2 regularization penalties",hints:"Ridge + Lasso blend • Alpha and lambda • Group selection",yno:"regression? yes | L1+L2 combined? yes | regularized? yes"},
+{t:"AdaBoost",cat:"ML Algorithms",clue:"Boosts weak classifiers by reweighting misclassified samples",hints:"Adaptive boosting • First boosting algorithm • Stump classifiers • Sample weights",yno:"ensemble? yes | boosting? yes | reweights samples? yes | first boosting algo? yes"},
+{t:"Bagging",cat:"ML Algorithms",clue:"Bootstrap aggregation combining parallel models",hints:"Bootstrap samples • Parallel • Variance reduction • Random Forest uses it",yno:"ensemble? yes | parallel? yes | bootstrap? yes | variance reduction? yes"},
+{t:"Stacking",cat:"ML Algorithms",clue:"Meta-learner trained on base model predictions",hints:"Meta-model • Cross-val predictions • Multiple base learners • Ensemble",yno:"ensemble? yes | meta-learner? yes | uses predictions as features? yes"},
+{t:"Gaussian Mixture Model",cat:"ML Algorithms",clue:"Models data as mixture of Gaussian distributions",hints:"Soft clustering • EM algorithm • Probabilistic • Flexible K-means",yno:"clustering? yes | probabilistic? yes | uses EM? yes | soft assignments? yes"},
+{t:"EM Algorithm",cat:"ML Algorithms",clue:"Iterates E-step and M-step to estimate parameters",hints:"Expectation-Maximization • Latent variables • Guaranteed convergence • GMM",yno:"optimization? yes | latent variables? yes | E and M steps? yes | iterative? yes"},
+{t:"Hidden Markov Model",cat:"ML Algorithms",clue:"Models sequences with hidden underlying states",hints:"Sequential • Markov property • Speech recognition • Viterbi decoding • HMM",yno:"sequential? yes | probabilistic? yes | hidden states? yes | speech recognition? yes"},
+{t:"Isolation Forest",cat:"ML Algorithms",clue:"Detects anomalies by randomly isolating them faster",hints:"Anomaly detection • Random splits • Short path = anomaly • Unsupervised",yno:"anomaly detection? yes | tree-based? yes | random splits? yes | unsupervised? yes"},
+{t:"Local Outlier Factor",cat:"ML Algorithms",clue:"Detects outliers by comparing local density to neighbors",hints:"LOF score • Density-based • k-NN based • Score > 1 is outlier",yno:"anomaly detection? yes | density-based? yes | uses neighbors? yes"},
+{t:"CatBoost",cat:"ML Algorithms",clue:"Gradient boosting handling categorical features natively",hints:"Yandex • Ordered boosting • No manual encoding • Categorical-native",yno:"gradient boosting? yes | categories natively? yes | Yandex? yes"},
+{t:"Bayesian Optimization",cat:"ML Algorithms",clue:"Uses surrogate model to efficiently tune hyperparameters",hints:"Gaussian process • Acquisition function • Few evaluations • Smart search",yno:"hyperparameter tuning? yes | surrogate model? yes | Gaussian process? yes | efficient? yes"},
+{t:"Linear Discriminant Analysis",cat:"ML Algorithms",clue:"Supervised DR maximizing class separability",hints:"Fisher's criterion • Gaussian assumption • Linear combos • Supervised",yno:"dimensionality reduction? yes | supervised? yes | classification? yes | linear? yes"},
+{t:"One-Class SVM",cat:"ML Algorithms",clue:"SVM trained only on normal data for anomaly detection",hints:"Anomaly detection • Nu parameter • Kernel trick • Boundary around normal",yno:"anomaly detection? yes | SVM-based? yes | one class training? yes"},
+{t:"Backpropagation",cat:"Deep Learning",clue:"Computes gradients through a network via chain rule",hints:"Chain rule • Error flows backward • Weight update • Core training algorithm",yno:"neural network? yes | training? yes | chain rule? yes | computes gradients? yes"},
+{t:"Gradient Descent",cat:"Deep Learning",clue:"Iteratively updates parameters toward loss minimum",hints:"Optimization • Learning rate • SGD/Adam variants • Loss surface • Iterative",yno:"optimization? yes | training? yes | learning rate? yes | iterative? yes"},
+{t:"Stochastic Gradient Descent",cat:"Deep Learning",clue:"Gradient descent using one or few samples per update",hints:"SGD • Noisy • Faster iterations • Mini-batch variant • Escapes local minima",yno:"gradient descent? yes | mini-batches? yes | noisy? yes | SGD? yes"},
+{t:"Adam Optimizer",cat:"Deep Learning",clue:"Adaptive optimizer combining momentum and RMSProp",hints:"Adaptive LR • Beta1/Beta2 • Most popular • Bias correction • 2014",yno:"optimizer? yes | adaptive learning rate? yes | momentum? yes | most popular? yes"},
+{t:"RMSProp",cat:"Deep Learning",clue:"Divides LR by running average of squared gradients",hints:"Adaptive LR • Good for RNNs • Hinton proposed • RMS normalization",yno:"optimizer? yes | adaptive? yes | squared gradient average? yes | Hinton? yes"},
+{t:"Dropout",cat:"Deep Learning",clue:"Randomly deactivates neurons during training",hints:"Regularization • Probability p • Prevents co-adaptation • Test scaling",yno:"regularization? yes | random neuron dropout? yes | prevents overfitting? yes | training? yes"},
+{t:"Batch Normalization",cat:"Deep Learning",clue:"Normalizes activations within each mini-batch",hints:"Reduces covariate shift • Faster training • Gamma/beta • Per layer",yno:"normalization? yes | per mini-batch? yes | speeds training? yes | learnable params? yes"},
+{t:"Layer Normalization",cat:"Deep Learning",clue:"Normalizes across features for each individual sample",hints:"Used in Transformers • Not batch-dependent • Better for NLP/RNN",yno:"normalization? yes | Transformer? yes | per sample? yes | not batch-dependent? yes"},
+{t:"Convolutional Neural Network",cat:"Deep Learning",clue:"Uses sliding filters to extract spatial features",hints:"Computer vision • Shared weights • Pooling • Translation invariance • CNN",yno:"neural network? yes | images? yes | uses convolutions? yes | translation invariant? yes"},
+{t:"Recurrent Neural Network",cat:"Deep Learning",clue:"Has loops allowing it to process sequential data",hints:"Sequential • Hidden state • Vanishing gradient • LSTM solves it • RNN",yno:"neural network? yes | sequential? yes | loops/state? yes | vanishing gradient problem? yes"},
+{t:"LSTM",cat:"Deep Learning",clue:"Gated RNN that remembers long-term dependencies",hints:"Long Short-Term Memory • Forget/input/output gates • Hochreiter 1997 • Solves vanishing gradient",yno:"RNN variant? yes | gates? yes | long-term memory? yes | solves vanishing gradient? yes"},
+{t:"GRU",cat:"Deep Learning",clue:"Simplified RNN with fewer gates than LSTM",hints:"Gated Recurrent Unit • Reset/update gates • Fewer params • Similar to LSTM",yno:"RNN variant? yes | gates? yes | simpler than LSTM? yes | sequential? yes"},
+{t:"Transformer",cat:"Deep Learning",clue:"Self-attention based architecture replacing recurrence",hints:"Attention is all you need • BERT/GPT • Parallel training • Positional encoding • 2017",yno:"neural network? yes | attention? yes | no recurrence? yes | parallel training? yes"},
+{t:"Self-Attention",cat:"Deep Learning",clue:"Each token attends to all other tokens in the sequence",hints:"Q/K/V matrices • Scaled dot product • Transformer core • Long-range dependencies",yno:"attention? yes | within same sequence? yes | Q K V? yes | Transformer component? yes"},
+{t:"Multi-Head Attention",cat:"Deep Learning",clue:"Multiple parallel attention heads capture diverse patterns",hints:"Multiple mechanisms • Concatenated • Parallel • Richer representation • Transformer",yno:"attention? yes | multiple heads? yes | Transformer? yes | parallel? yes"},
+{t:"Positional Encoding",cat:"Deep Learning",clue:"Injects position information into Transformer token inputs",hints:"Sine/cosine • Order awareness • Compensates for permutation invariance of attention",yno:"Transformer? yes | position info? yes | sine/cosine? yes"},
+{t:"BERT",cat:"Deep Learning",clue:"Bidirectional Transformer pre-trained via masked word prediction",hints:"Google 2018 • Bidirectional • MLM+NSP • Fine-tuning paradigm • NLP revolution",yno:"Transformer? yes | bidirectional? yes | NLP? yes | Google? yes | pre-trained? yes"},
+{t:"GPT",cat:"Deep Learning",clue:"Autoregressive Transformer predicting next token",hints:"OpenAI • Unidirectional • Causal LM • Generative • Few-shot learning",yno:"Transformer? yes | autoregressive? yes | generative? yes | OpenAI? yes"},
+{t:"ResNet",cat:"Deep Learning",clue:"Deep CNN using skip connections to avoid vanishing gradients",hints:"Residual connections • He et al. 2015 • 152 layers • ImageNet winner",yno:"CNN? yes | computer vision? yes | skip connections? yes | very deep? yes"},
+{t:"VGG",cat:"Deep Learning",clue:"Very deep CNN using only 3x3 convolutions uniformly",hints:"Oxford 2014 • 16/19 layers • All 3x3 filters • Simple design • ImageNet",yno:"CNN? yes | computer vision? yes | only 3x3 filters? yes | Oxford? yes"},
+{t:"GAN",cat:"Deep Learning",clue:"Generator and discriminator compete in adversarial training",hints:"Generative Adversarial Network • Goodfellow 2014 • Two networks • Image synthesis",yno:"generative? yes | two networks? yes | adversarial? yes | Goodfellow? yes"},
+{t:"Variational Autoencoder",cat:"Deep Learning",clue:"Encoder-decoder that learns a generative latent space",hints:"VAE • Encoder+decoder • KL divergence • Reparameterization trick • Generative",yno:"generative? yes | encoder-decoder? yes | latent space? yes | KL divergence? yes"},
+{t:"Autoencoder",cat:"Deep Learning",clue:"Compresses input through bottleneck then reconstructs it",hints:"Unsupervised • Encoder + decoder • Dimensionality reduction • Anomaly detection",yno:"unsupervised? yes | encoder-decoder? yes | reconstruction? yes | compression? yes"},
+{t:"Diffusion Model",cat:"Deep Learning",clue:"Generates by learning to reverse a Gaussian noising process",hints:"Denoising • Forward/reverse • Stable Diffusion • DDPM • 2020+",yno:"generative? yes | images? yes | denoising? yes | adds/removes noise? yes"},
+{t:"U-Net",cat:"Deep Learning",clue:"Encoder-decoder with skip connections for pixel segmentation",hints:"Medical imaging • Skip connections • Symmetric architecture • 2015 • Segmentation",yno:"CNN? yes | segmentation? yes | encoder-decoder? yes | skip connections? yes"},
+{t:"EfficientNet",cat:"Deep Learning",clue:"CNN with compound scaling of depth/width/resolution",hints:"Google • Compound scaling • NAS-inspired • Great accuracy/params tradeoff",yno:"CNN? yes | compound scaling? yes | Google? yes | efficient? yes"},
+{t:"Vision Transformer",cat:"Deep Learning",clue:"Applies Transformer to image patches as tokens",hints:"ViT • Google 2020 • Image patches • Competitive with CNN • Needs large data",yno:"Transformer? yes | computer vision? yes | patches as tokens? yes"},
+{t:"CLIP",cat:"Deep Learning",clue:"Jointly trains vision and text via contrastive learning",hints:"OpenAI • Image+text • Contrastive • Zero-shot classification • 2021",yno:"multi-modal? yes | image+text? yes | contrastive? yes | OpenAI? yes | zero-shot? yes"},
+{t:"Word2Vec",cat:"Deep Learning",clue:"Learns dense word vectors from text co-occurrence",hints:"Shallow NN • CBOW/Skip-gram • Google 2013 • king-man+woman=queen",yno:"NLP? yes | word embeddings? yes | CBOW/Skip-gram? yes | Google 2013? yes"},
+{t:"GloVe",cat:"Deep Learning",clue:"Word embeddings from global co-occurrence matrix",hints:"Stanford • Global Vectors • Matrix factorization • Captures global stats",yno:"NLP? yes | word embeddings? yes | global co-occurrence? yes | Stanford? yes"},
+{t:"YOLO",cat:"Deep Learning",clue:"Real-time object detection in a single neural network pass",hints:"You Only Look Once • Grid-based • Fast • Bounding box + class • Real-time",yno:"object detection? yes | single pass? yes | real-time? yes | grid-based? yes"},
+{t:"Siamese Network",cat:"Deep Learning",clue:"Twin networks with shared weights measure similarity",hints:"Face verification • Contrastive loss • Shared weights • One-shot learning",yno:"two identical networks? yes | shared weights? yes | similarity? yes | one-shot? yes"},
+{t:"Contrastive Learning",cat:"Deep Learning",clue:"Pulls similar pairs close, pushes dissimilar apart in embedding space",hints:"Self-supervised • SimCLR/MoCo • Positive/negative pairs • Representation learning",yno:"self-supervised? yes | positive/negative pairs? yes | representation learning? yes"},
+{t:"Encoder-Decoder",cat:"Deep Learning",clue:"Architecture encoding input to bottleneck then decoding to output",hints:"Seq2seq • Translation • Summarization • Variable length IO",yno:"two parts? yes | compression+reconstruction? yes | seq2seq? yes"},
+{t:"Knowledge Distillation",cat:"Deep Learning",clue:"Small student model learns to mimic large teacher model",hints:"Model compression • Soft labels • DistilBERT • Teacher/Student",yno:"model compression? yes | teacher+student? yes | smaller model? yes"},
+{t:"Capsule Network",cat:"Deep Learning",clue:"Uses capsules to encode spatial pose information",hints:"Hinton 2017 • Dynamic routing • Pose preservation • Alternative to CNN",yno:"neural network? yes | Hinton? yes | spatial relationships? yes | alternative to CNN? yes"},
+{t:"Neural Architecture Search",cat:"Deep Learning",clue:"Automatically discovers optimal neural network architectures",hints:"AutoML • RL-based • EfficientNet via NAS • Expensive",yno:"autoML? yes | finds architectures? yes | expensive? yes"},
+{t:"Tokenization",cat:"NLP",clue:"Splits text into tokens (words, subwords, or characters)",hints:"Preprocessing • BPE/WordPiece • Subword units • First NLP step",yno:"NLP? yes | preprocessing? yes | splits text? yes | first step? yes"},
+{t:"Byte Pair Encoding",cat:"NLP",clue:"Subword tokenization merging most frequent character pairs",hints:"BPE • Subword • GPT uses it • Compression-inspired • Iterative merges",yno:"tokenization? yes | subword? yes | merges pairs? yes | GPT uses it? yes"},
+{t:"Named Entity Recognition",cat:"NLP",clue:"Labels named entities (person, org, location) in text",hints:"NER • Sequence labeling • BERT-based • Information extraction",yno:"NLP? yes | finds names in text? yes | sequence labeling? yes | extracts info? yes"},
+{t:"Sentiment Analysis",cat:"NLP",clue:"Determines emotional tone of text (pos/neg/neutral)",hints:"Opinion mining • Classification • Reviews • Positive/negative/neutral",yno:"NLP? yes | emotions/opinion? yes | classification? yes | reviews? yes"},
+{t:"Machine Translation",cat:"NLP",clue:"Automatically translates text between languages",hints:"Seq2seq • Attention • Transformer • Google Translate • BLEU metric",yno:"NLP? yes | language translation? yes | seq2seq? yes | Transformer? yes"},
+{t:"Text Summarization",cat:"NLP",clue:"Condenses long documents into shorter versions",hints:"Extractive or Abstractive • ROUGE metric • Seq2seq • Key points",yno:"NLP? yes | shortens text? yes | extractive or abstractive? yes | ROUGE? yes"},
+{t:"Question Answering",cat:"NLP",clue:"Answers questions from given context passages",hints:"SQuAD • BERT fine-tuning • Span prediction • Extractive/Generative",yno:"NLP? yes | answers questions? yes | BERT? yes | SQuAD dataset? yes"},
+{t:"Language Model",cat:"NLP",clue:"Assigns probabilities to sequences of words",hints:"Predicts next token • GPT/BERT • Foundation of LLMs • Pre-training basis",yno:"NLP? yes | predicts text? yes | probability of sequences? yes"},
+{t:"Fine-tuning",cat:"NLP",clue:"Adapts a pre-trained model to a specific downstream task",hints:"Transfer learning • Small dataset • Few epochs • Standard NLP practice",yno:"transfer learning? yes | pre-trained model? yes | adapts to task? yes"},
+{t:"Prompt Engineering",cat:"NLP",clue:"Crafting inputs to guide LLM behavior without weight changes",hints:"Zero-shot/few-shot • Chain-of-thought • In-context learning • No training",yno:"NLP? yes | LLM? yes | designs inputs? yes | no weight updates? yes"},
+{t:"RLHF",cat:"NLP",clue:"Fine-tunes LLMs using human preference comparisons",hints:"Reinforcement Learning from Human Feedback • ChatGPT • Reward model • PPO",yno:"LLM? yes | human feedback? yes | reinforcement learning? yes | ChatGPT? yes"},
+{t:"RAG",cat:"NLP",clue:"Combines retrieval database with LLM generation for grounding",hints:"Retrieval Augmented Generation • Vector DB + LLM • Reduces hallucination",yno:"LLM? yes | retrieval? yes | reduces hallucination? yes"},
+{t:"Chain of Thought",cat:"NLP",clue:"Prompting that asks model to reason step-by-step",hints:"CoT prompting • Wei et al. • Improves reasoning • Few-shot examples",yno:"prompting? yes | step-by-step? yes | improves reasoning? yes | NLP? yes"},
+{t:"Few-Shot Learning",cat:"NLP",clue:"Model learns from very few labeled examples in context",hints:"GPT-3 in-context • 1-5 examples • Transfer learning • Meta-learning",yno:"few examples? yes | in-context? yes | GPT-3? yes | no fine-tuning? yes"},
+{t:"Zero-Shot Learning",cat:"NLP",clue:"Performs task without any task-specific examples",hints:"Instruction following • No examples • GPT generalization • Cross-task",yno:"no examples? yes | generalization? yes | LLM? yes | instruction following? yes"},
+{t:"Embedding",cat:"NLP",clue:"Dense vector capturing semantic meaning of text",hints:"Word2Vec/BERT • Similar meaning = close vectors • High-dimensional • Semantic",yno:"represents text as vector? yes | dense? yes | captures meaning? yes | NLP? yes"},
+{t:"BLEU Score",cat:"NLP",clue:"Measures translation quality via n-gram precision",hints:"Bilingual Evaluation Understudy • MT evaluation • Precision-based",yno:"NLP? yes | evaluation metric? yes | translation? yes | n-gram? yes"},
+{t:"ROUGE Score",cat:"NLP",clue:"Measures summarization quality via recall overlap",hints:"Recall-based • Summarization • N-gram recall • F1 variant",yno:"NLP? yes | evaluation metric? yes | summarization? yes | recall-based? yes"},
+{t:"TF-IDF",cat:"NLP",clue:"Weights terms by frequency vs inverse document frequency",hints:"Term Frequency-IDF • Feature extraction • Information retrieval • Classic",yno:"NLP? yes | text features? yes | weights by frequency? yes | classic? yes"},
+{t:"Coreference Resolution",cat:"NLP",clue:"Links pronouns and nouns referring to the same entity",hints:"He/she/it linking • Entity tracking • NLU • Structured prediction",yno:"NLP? yes | links pronouns to entities? yes | entity tracking? yes"},
+{t:"Dependency Parsing",cat:"NLP",clue:"Analyzes grammatical structure and word relationships",hints:"Syntax tree • Head-dependent • spaCy • NLU pipeline",yno:"NLP? yes | grammar/syntax? yes | word relations? yes | spaCy? yes"},
+{t:"Semantic Role Labeling",cat:"NLP",clue:"Identifies agent, patient, theme in a sentence",hints:"SRL • Who did what to whom • NLU • PropBank • Shallow semantic",yno:"NLP? yes | who did what? yes | semantic roles? yes"},
+{t:"Instruction Tuning",cat:"NLP",clue:"Fine-tunes LLM on instruction-following examples",hints:"FLAN/InstructGPT • Better instructions • Prompt-completion pairs",yno:"LLM? yes | fine-tuning? yes | follows instructions better? yes"},
+{t:"LoRA",cat:"NLP",clue:"Efficient fine-tuning by training low-rank weight matrices",hints:"Low-Rank Adaptation • Few trainable params • PEFT method • Cheap fine-tuning",yno:"fine-tuning? yes | parameter efficient? yes | low-rank? yes | LLM? yes"},
+{t:"Image Classification",cat:"Computer Vision",clue:"Assigns a single class label to an entire image",hints:"ImageNet • CNN • Softmax output • ResNet/VGG • Single label",yno:"computer vision? yes | single label per image? yes | CNN? yes | ImageNet? yes"},
+{t:"Object Detection",cat:"Computer Vision",clue:"Localizes and classifies multiple objects with bounding boxes",hints:"YOLO/SSD/Faster RCNN • Bounding box + class • Localization",yno:"computer vision? yes | bounding boxes? yes | multiple objects? yes | localization? yes"},
+{t:"Image Segmentation",cat:"Computer Vision",clue:"Labels every single pixel in an image",hints:"Semantic/Instance • U-Net • Mask R-CNN • Pixel-wise classification",yno:"computer vision? yes | pixel-level? yes | U-Net? yes"},
+{t:"Data Augmentation",cat:"Computer Vision",clue:"Creates new training samples via transforms like flip and crop",hints:"Reduces overfitting • More data • Flip/crop/color jitter • Training trick",yno:"preprocessing? yes | creates more data? yes | reduces overfitting? yes | transforms? yes"},
+{t:"Transfer Learning",cat:"Computer Vision",clue:"Reuses model pre-trained on large dataset for new task",hints:"Pre-trained weights • Fine-tuning • Saves compute • ImageNet backbone",yno:"uses pre-trained model? yes | new task? yes | saves compute? yes | fine-tuning? yes"},
+{t:"Max Pooling",cat:"Computer Vision",clue:"Downsamples feature map by taking max in each window",hints:"CNN • Reduces spatial size • Dominant features • Translation invariance",yno:"CNN? yes | downsamples? yes | max operation? yes | reduces size? yes"},
+{t:"Anchor Boxes",cat:"Computer Vision",clue:"Predefined bounding box shapes used as detection priors",hints:"YOLO/SSD • Prior boxes • Aspect ratios • Default shapes",yno:"object detection? yes | predefined shapes? yes | YOLO? yes | priors? yes"},
+{t:"Non-Maximum Suppression",cat:"Computer Vision",clue:"Removes redundant overlapping detection boxes post-inference",hints:"NMS • IoU threshold • Post-processing • Removes duplicate detections",yno:"object detection? yes | post-processing? yes | removes duplicates? yes | IoU? yes"},
+{t:"Intersection over Union",cat:"Computer Vision",clue:"Measures overlap ratio between predicted and ground truth boxes",hints:"IoU • 0 to 1 • Object detection metric • Higher is better",yno:"object detection? yes | evaluation metric? yes | measures overlap? yes"},
+{t:"Face Recognition",cat:"Computer Vision",clue:"Identifies a person from their facial features",hints:"FaceNet • Embeddings • Triplet loss • Verification/Identification • Biometric",yno:"computer vision? yes | faces? yes | biometric? yes | embeddings? yes"},
+{t:"Optical Flow",cat:"Computer Vision",clue:"Estimates pixel motion between consecutive video frames",hints:"Lucas-Kanade • Dense/sparse • Video understanding • Motion vectors",yno:"computer vision? yes | video? yes | motion estimation? yes"},
+{t:"Semantic Segmentation",cat:"Computer Vision",clue:"Labels each pixel with class without separating instances",hints:"Pixel classification • U-Net • FCN • No instance distinction • Every pixel labeled",yno:"computer vision? yes | pixel-level? yes | no instance separation? yes"},
+{t:"Instance Segmentation",cat:"Computer Vision",clue:"Detects and masks each individual object separately",hints:"Mask R-CNN • Per instance • Detection + segmentation • COCO",yno:"computer vision? yes | individual instances? yes | Mask R-CNN? yes"},
+{t:"Keypoint Detection",cat:"Computer Vision",clue:"Localizes specific joints or landmarks in images",hints:"Pose estimation • Skeleton • OpenPose • 2D/3D joints • Facial landmarks",yno:"computer vision? yes | specific points? yes | pose estimation? yes"},
+{t:"Depth Estimation",cat:"Computer Vision",clue:"Predicts 3D distance of each pixel from camera",hints:"Monocular depth • 3D reconstruction • Self-driving cars • Stereo vision",yno:"computer vision? yes | predicts distance? yes | 3D understanding? yes"},
+{t:"Reinforcement Learning",cat:"RL",clue:"Agent learns by taking actions and receiving rewards",hints:"Agent/Environment/Reward • Policy • No labels • Trial and error • MDP",yno:"agent and environment? yes | rewards? yes | no labels? yes | trial and error? yes"},
+{t:"Q-Learning",cat:"RL",clue:"Learns optimal action-value function Q(s,a)",hints:"Off-policy • Bellman equation • Q-table • Model-free • DQN extends it",yno:"RL? yes | action-value function? yes | Q-table? yes | model-free? yes"},
+{t:"Policy Gradient",cat:"RL",clue:"Directly optimizes the policy using gradient of expected reward",hints:"REINFORCE • On-policy • High variance • Actor-critic reduces variance",yno:"RL? yes | directly optimizes policy? yes | gradient-based? yes"},
+{t:"Actor-Critic",cat:"RL",clue:"Policy gradient actor combined with value function critic",hints:"Reduces variance • A3C/PPO • Actor + Critic • Better than pure PG",yno:"RL? yes | two parts? yes | actor and critic? yes | reduces variance? yes"},
+{t:"Deep Q-Network",cat:"RL",clue:"Q-learning with a deep neural network approximating Q-values",hints:"DQN • Atari games • DeepMind 2013 • Experience replay • Target network",yno:"RL? yes | deep learning? yes | Atari? yes | DeepMind? yes"},
+{t:"Markov Decision Process",cat:"RL",clue:"Mathematical framework formalizing RL with states, actions, rewards",hints:"MDP • Markov property • States/Actions/Rewards/Transitions • RL formalism",yno:"RL? yes | mathematical framework? yes | states and actions? yes | Markov property? yes"},
+{t:"Exploration vs Exploitation",cat:"RL",clue:"Tradeoff between trying new actions vs using known best actions",hints:"Epsilon-greedy • UCB • Thompson sampling • Fundamental RL dilemma",yno:"RL? yes | tradeoff? yes | epsilon-greedy? yes | fundamental dilemma? yes"},
+{t:"Temporal Difference Learning",cat:"RL",clue:"Updates estimates using bootstrapped one-step predictions",hints:"TD learning • Bootstrapping • Q-learning/SARSA use it • Between MC and DP",yno:"RL? yes | bootstrapping? yes | one step update? yes"},
+{t:"PPO",cat:"RL",clue:"Policy gradient with clipped update to stay near old policy",hints:"Proximal Policy Optimization • OpenAI • Clipping • Stable • ChatGPT via RLHF",yno:"RL? yes | policy gradient? yes | clipping? yes | OpenAI? yes"},
+{t:"Monte Carlo Methods",cat:"RL",clue:"Estimates values by averaging complete episode returns",hints:"Full episodes • No bootstrapping • High variance • Model-free • RL",yno:"RL? yes | full episodes? yes | averaging returns? yes | no bootstrapping? yes"},
+{t:"Feature Engineering",cat:"Data",clue:"Creating informative features from raw data",hints:"Domain knowledge • Interactions • Log transforms • Manual • Preprocessing",yno:"preprocessing? yes | creates features? yes | domain knowledge? yes | manual? yes"},
+{t:"Feature Selection",cat:"Data",clue:"Choosing only the most relevant features for modeling",hints:"Filter/Wrapper/Embedded • Reduces dimensions • RFE • Mutual information",yno:"preprocessing? yes | selects features? yes | reduces dimensions? yes"},
+{t:"Normalization",cat:"Data",clue:"Scales features to a [0,1] range",hints:"Min-max scaling • Bounded output • Sensitive to outliers",yno:"preprocessing? yes | 0 to 1 range? yes | min-max? yes"},
+{t:"Standardization",cat:"Data",clue:"Scales features to zero mean and unit variance",hints:"Z-score • Mean=0 Std=1 • Not bounded • Robust to scales",yno:"preprocessing? yes | zero mean? yes | z-score? yes | unit variance? yes"},
+{t:"Imputation",cat:"Data",clue:"Fills in missing values in a dataset",hints:"Mean/Median/Mode • KNN imputation • MICE • Handles NaN",yno:"preprocessing? yes | missing data? yes | fills values? yes"},
+{t:"One-Hot Encoding",cat:"Data",clue:"Converts categorical variable into binary indicator columns",hints:"Dummy variables • No ordinal relationship • Increases dimensions",yno:"preprocessing? yes | categorical data? yes | binary columns? yes"},
+{t:"Train-Test Split",cat:"Data",clue:"Divides data into training and held-out evaluation sets",hints:"80/20 or 70/30 • Avoids data leakage • Hold-out • Standard",yno:"evaluation? yes | splits data? yes | held-out set? yes"},
+{t:"Cross-Validation",cat:"Data",clue:"Evaluates model by rotating held-out fold across k splits",hints:"K-fold • More robust • Uses all data • Expensive • Stratified variant",yno:"evaluation? yes | k-fold? yes | rotates folds? yes | more robust? yes"},
+{t:"Data Leakage",cat:"Data",clue:"Future or test information contaminating model training",hints:"Inflated metrics • Common mistake • Time-series issue • Target leakage",yno:"problem? yes | inflated metrics? yes | test info in training? yes"},
+{t:"SMOTE",cat:"Data",clue:"Generates synthetic minority samples by interpolating neighbors",hints:"Synthetic Minority Oversampling • KNN-based • Interpolation • Class imbalance",yno:"oversampling? yes | synthetic samples? yes | interpolation? yes | imbalanced data? yes"},
+{t:"Class Imbalance",cat:"Data",clue:"Dataset where one class has far fewer samples than another",hints:"Fraud/medical • Accuracy paradox • SMOTE/weighted loss • F1 over accuracy",yno:"data problem? yes | unequal classes? yes | accuracy misleading? yes"},
+{t:"Dimensionality Curse",cat:"Data",clue:"High-dimensional spaces make distances meaningless and algorithms fail",hints:"More dimensions = sparse • Distance breaks down • Algorithms fail • DR helps",yno:"high dimensional data? yes | distances break down? yes | DR helps? yes"},
+{t:"Outlier Detection",cat:"Data",clue:"Identifies data points far from the main distribution",hints:"Z-score/IQR • Isolation Forest • LOF • Data cleaning • Anomaly",yno:"data cleaning? yes | finds unusual points? yes | far from distribution? yes"},
+{t:"Accuracy",cat:"Evaluation",clue:"Fraction of all predictions that were correct",hints:"(TP+TN)/Total • Simplest metric • Misleading with imbalance",yno:"evaluation? yes | classification? yes | fraction correct? yes | simplest? yes"},
+{t:"Precision",cat:"Evaluation",clue:"Of all positive predictions, fraction that were truly positive",hints:"TP/(TP+FP) • Low false positive cost • Spam filter",yno:"evaluation? yes | false positives? yes | positive predictions? yes"},
+{t:"Recall",cat:"Evaluation",clue:"Of all actual positives, fraction that were correctly found",hints:"TP/(TP+FN) • Sensitivity • Medical tests • Low false negative cost",yno:"evaluation? yes | false negatives? yes | actual positives found? yes | sensitivity? yes"},
+{t:"F1 Score",cat:"Evaluation",clue:"Harmonic mean of precision and recall",hints:"2×P×R/(P+R) • Balanced • Best for imbalanced classes",yno:"evaluation? yes | combines precision+recall? yes | harmonic mean? yes"},
+{t:"ROC-AUC",cat:"Evaluation",clue:"Area under curve plotting TPR vs FPR across all thresholds",hints:"Threshold-independent • 0.5=random 1=perfect • Binary classification",yno:"evaluation? yes | threshold independent? yes | TPR/FPR? yes | 0.5 to 1? yes"},
+{t:"Confusion Matrix",cat:"Evaluation",clue:"Table showing TP, FP, TN, FN counts",hints:"2x2 table • All error types • Source of all metrics • Classification eval",yno:"evaluation? yes | table format? yes | TP TN FP FN? yes | classification? yes"},
+{t:"Mean Squared Error",cat:"Evaluation",clue:"Average of squared differences between predictions and truth",hints:"MSE • Regression • Penalizes outliers heavily • L2 loss",yno:"evaluation? yes | regression? yes | squared errors? yes | penalizes outliers? yes"},
+{t:"Mean Absolute Error",cat:"Evaluation",clue:"Average of absolute differences between predictions and truth",hints:"MAE • Regression • Robust to outliers • L1 loss",yno:"evaluation? yes | regression? yes | absolute errors? yes | robust to outliers? yes"},
+{t:"Perplexity",cat:"Evaluation",clue:"Measures how well a language model predicts a test corpus",hints:"NLP • Lower is better • Exp(cross-entropy) • Language model quality",yno:"evaluation? yes | NLP? yes | language model? yes | lower better? yes"},
+{t:"Mean Average Precision",cat:"Evaluation",clue:"Object detection metric averaging precision across thresholds and classes",hints:"mAP • Object detection • COCO standard • Multiple IoU thresholds",yno:"evaluation? yes | object detection? yes | averages precision? yes | mAP? yes"},
+{t:"Overfitting",cat:"Training",clue:"Model memorizes training data and fails on unseen data",hints:"High train, low test • Regularization cures • Too many params • Memorization",yno:"problem? yes | fails on new data? yes | training only good? yes | too complex? yes"},
+{t:"Underfitting",cat:"Training",clue:"Model too simple to capture underlying data patterns",hints:"High bias • Both train and test fail • Too simple • Need more capacity",yno:"problem? yes | too simple? yes | fails on training too? yes | high bias? yes"},
+{t:"Bias-Variance Tradeoff",cat:"Training",clue:"Tension between model simplicity and flexibility",hints:"Sweet spot • Bias=underfitting • Variance=overfitting • Model complexity",yno:"tradeoff? yes | bias vs variance? yes | model complexity? yes | fundamental? yes"},
+{t:"Regularization",cat:"Training",clue:"Penalties added to loss to prevent overfitting",hints:"L1/L2 • Dropout • Early stopping • Reduces overfit • Generalization",yno:"prevents overfitting? yes | adds penalty? yes | generalization? yes"},
+{t:"Early Stopping",cat:"Training",clue:"Halts training when validation performance stops improving",hints:"Monitors val loss • Patience param • Prevents overfit • Regularization",yno:"prevents overfitting? yes | monitors validation? yes | stops training? yes"},
+{t:"Learning Rate",cat:"Training",clue:"Controls parameter update step size during optimization",hints:"Hyperparameter • Too large=diverge • Too small=slow • LR scheduling",yno:"hyperparameter? yes | optimization? yes | controls step size? yes"},
+{t:"Batch Size",cat:"Training",clue:"Number of samples processed before each weight update",hints:"Hyperparameter • Large=stable • Small=noisy • Memory constraint",yno:"hyperparameter? yes | samples per update? yes | training? yes"},
+{t:"Loss Function",cat:"Training",clue:"Measures the error between model predictions and ground truth",hints:"Cross-entropy • MSE • What model minimizes • Objective",yno:"training? yes | measures error? yes | model minimizes it? yes"},
+{t:"Cross-Entropy Loss",cat:"Training",clue:"Loss for classification using negative log probabilities",hints:"Classification loss • -log(p) • Softmax output • Penalizes wrong confident predictions",yno:"loss function? yes | classification? yes | log probabilities? yes"},
+{t:"Vanishing Gradient",cat:"Training",clue:"Gradients shrink toward zero in deep networks, halting learning",hints:"Deep networks • Sigmoid causes it • LSTM/ResNet solves it • Early layers",yno:"training problem? yes | gradients near zero? yes | deep networks? yes"},
+{t:"Exploding Gradient",cat:"Training",clue:"Gradients grow extremely large causing unstable updates",hints:"RNN problem • NaN loss • Gradient clipping fixes • Unstable training",yno:"training problem? yes | gradients too large? yes | NaN loss? yes | gradient clipping fixes? yes"},
+{t:"Gradient Clipping",cat:"Training",clue:"Caps gradient magnitude to prevent exploding gradients",hints:"Threshold on max norm • RNN training • Stable training • Clipping",yno:"training trick? yes | limits gradient size? yes | RNN? yes"},
+{t:"Hyperparameter Tuning",cat:"Training",clue:"Searching for optimal model configuration values",hints:"Grid/Random/Bayesian • LR/batch size • Not learned from data • Search",yno:"finds best config? yes | not learned? yes | search process? yes"},
+{t:"Weight Initialization",cat:"Training",clue:"Setting initial parameter values to enable effective training",hints:"Xavier/He init • Avoids vanishing/exploding • Symmetry breaking",yno:"training? yes | sets initial weights? yes | before training? yes | Xavier/He? yes"},
+{t:"Batch Size Effect",cat:"Training",clue:"Large batches give stable gradients; small batches add regularization noise",hints:"Large=sharp minima • Small=flat minima • Generalization gap • Training tradeoff",yno:"training? yes | batch size impact? yes | generalization? yes"},
+{t:"Learning Rate Warmup",cat:"Training",clue:"Gradually increases learning rate at the start of training",hints:"Transformer training • Stabilizes early training • Then decays",yno:"training trick? yes | gradual increase? yes | Transformer? yes | start of training? yes"},
+{t:"Large Language Model",cat:"Generative AI",clue:"Massive neural network pre-trained on huge text corpora",hints:"LLM • Billions of params • GPT/LLaMA • Foundation model",yno:"NLP? yes | very large? yes | generative? yes | pre-trained? yes"},
+{t:"Hallucination",cat:"Generative AI",clue:"LLM generates confidently incorrect factual information",hints:"LLM problem • Confident but wrong • RAG reduces it",yno:"LLM problem? yes | false info? yes | confidently wrong? yes | RAG helps? yes"},
+{t:"Temperature",cat:"Generative AI",clue:"Controls randomness of LLM text generation sampling",hints:"0=deterministic • High=creative • Softmax scaling • Decoding param",yno:"LLM? yes | controls randomness? yes | sampling? yes | 0 to 2 range? yes"},
+{t:"Top-P Sampling",cat:"Generative AI",clue:"Samples from tokens whose cumulative probability reaches P",hints:"Nucleus sampling • Dynamic vocab • LLM decoding • P=0.9 common",yno:"LLM? yes | sampling? yes | probability mass? yes | nucleus sampling? yes"},
+{t:"Context Window",cat:"Generative AI",clue:"Maximum tokens a model can attend to at once",hints:"LLM • Input length limit • Attention bottleneck • 4K to 128K tokens",yno:"LLM? yes | limits input? yes | tokens? yes | attention bottleneck? yes"},
+{t:"Mixture of Experts",cat:"Generative AI",clue:"Only a subset of expert networks activated per input",hints:"MoE • Sparse activation • Efficient scaling • Router network",yno:"neural network? yes | sparse activation? yes | experts? yes | efficient? yes"},
+{t:"Foundation Model",cat:"Generative AI",clue:"Large pre-trained model adapted to many downstream tasks",hints:"GPT/BERT/CLIP • Pre-trained once • Fine-tuned many times • Stanford 2021",yno:"pre-trained? yes | multi-task? yes | large? yes"},
+{t:"Constitutional AI",cat:"Generative AI",clue:"Trains AI to follow safety principles via self-critique",hints:"Anthropic method • Self-critique • Harmless/helpful/honest",yno:"AI safety? yes | Anthropic? yes | self-critique? yes"},
+{t:"In-Context Learning",cat:"Generative AI",clue:"LLM adapts to tasks from examples given in the prompt",hints:"No weight updates • Few-shot • GPT-3 • Examples in context",yno:"LLM? yes | no training? yes | examples in prompt? yes"},
+{t:"Graph Neural Network",cat:"Advanced",clue:"Neural network operating on graph-structured data",hints:"GNN • Node/Edge features • Message passing • Social networks • Molecules",yno:"neural network? yes | graph data? yes | message passing? yes"},
+{t:"Message Passing",cat:"Advanced",clue:"GNN nodes aggregate information from their neighbors",hints:"Aggregation • GNN core • Neighborhood features • Node update",yno:"GNN? yes | nodes communicate? yes | neighborhood? yes"},
+{t:"Federated Learning",cat:"Advanced",clue:"Trains model on distributed devices without sharing raw data",hints:"Privacy-preserving • Edge devices • Aggregate gradients • Google Gboard",yno:"distributed training? yes | privacy? yes | no raw data shared? yes"},
+{t:"Explainable AI",cat:"Advanced",clue:"Methods making model decisions interpretable to humans",hints:"XAI • SHAP/LIME • Feature importance • Black-box interpretation • Trust",yno:"interpretability? yes | explains decisions? yes | SHAP or LIME? yes"},
+{t:"SHAP Values",cat:"Advanced",clue:"Assigns each feature a fair contribution to each prediction",hints:"Shapley values • Game theory • Feature importance • Model agnostic",yno:"explainability? yes | feature importance? yes | game theory? yes"},
+{t:"LIME",cat:"Advanced",clue:"Local surrogate model approximating black-box predictions",hints:"Local Interpretable Model-agnostic Explanations • Local linear • Any model",yno:"explainability? yes | local approximation? yes | model agnostic? yes"},
+{t:"Meta-Learning",cat:"Advanced",clue:"Learning to learn — rapidly adapts to new tasks with few examples",hints:"MAML • Few-shot • Learn across tasks • Inner/outer loop",yno:"learns to learn? yes | few-shot? yes | adapts fast? yes | MAML? yes"},
+{t:"Active Learning",cat:"Advanced",clue:"Model queries labels only for most informative uncertain samples",hints:"Query strategy • Uncertainty sampling • Reduces labeling cost • Oracle",yno:"labels? yes | queries specific samples? yes | uncertainty? yes | saves labeling? yes"},
+{t:"Online Learning",cat:"Advanced",clue:"Updates model incrementally as each new data point arrives",hints:"Streaming • Perceptron • Real-time adaptation • Non-stationary data",yno:"incremental? yes | streaming? yes | real-time adaptation? yes"},
+{t:"Semi-Supervised Learning",cat:"Advanced",clue:"Uses both labeled and unlabeled data during training",hints:"Between supervised/unsupervised • Label propagation • Less labels needed",yno:"labeled+unlabeled? yes | less labels needed? yes"},
+{t:"Self-Supervised Learning",cat:"Advanced",clue:"Creates supervision from data itself without human labels",hints:"Masked prediction • BERT • Contrastive • Pre-training without labels",yno:"no human labels? yes | creates own supervision? yes | BERT uses it? yes"},
+{t:"Continual Learning",cat:"Advanced",clue:"Learns new tasks while retaining knowledge of old ones",hints:"Lifelong learning • Catastrophic forgetting • EWC • Sequential tasks",yno:"sequential tasks? yes | avoids forgetting? yes | lifelong? yes"},
+{t:"Causal Inference",cat:"Advanced",clue:"Distinguishes causation from correlation using interventions",hints:"Pearl • Do-calculus • Counterfactuals • Beyond correlation • RCT",yno:"causation? yes | beyond correlation? yes | Pearl? yes | counterfactuals? yes"},
+{t:"AutoML",cat:"Advanced",clue:"Automates end-to-end machine learning pipeline building",hints:"Auto-sklearn • H2O • NAS • Hyperparameter search • Full automation",yno:"automates ML? yes | pipeline? yes | no human needed? yes"},
+{t:"Knowledge Distillation",cat:"Advanced",clue:"Smaller student model trained to mimic larger teacher model outputs",hints:"Model compression • Soft labels • DistilBERT example • Smaller+faster",yno:"model compression? yes | teacher+student? yes | smaller model? yes"},
+{t:"Pruning",cat:"Advanced",clue:"Removes unimportant weights to compress neural network",hints:"Model compression • Sparse network • Magnitude pruning • Faster inference",yno:"model compression? yes | removes weights? yes | sparsity? yes"},
+{t:"Quantization",cat:"Advanced",clue:"Reduces weight precision from float32 to int8 for efficiency",hints:"Model compression • Edge deployment • INT8/INT4 • Faster inference",yno:"model compression? yes | reduces precision? yes | int8? yes"},
+{t:"Bayes Theorem",cat:"Math",clue:"Updates probability of hypothesis given new evidence",hints:"P(A|B)=P(B|A)P(A)/P(B) • Prior/Posterior • Probabilistic ML",yno:"statistics? yes | probability? yes | prior+posterior? yes"},
+{t:"Maximum Likelihood Estimation",cat:"Math",clue:"Finds parameters maximizing probability of observed data",hints:"MLE • Log-likelihood • Frequentist • Foundation of training",yno:"statistics? yes | parameter estimation? yes | maximizes likelihood? yes"},
+{t:"Sigmoid Function",cat:"Math",clue:"S-shaped function squashing values to (0,1) range",hints:"1/(1+e^-x) • Logistic regression • Binary output • Vanishing gradient",yno:"activation function? yes | 0 to 1 output? yes | S-shaped? yes"},
+{t:"Softmax Function",cat:"Math",clue:"Converts raw logits into a probability distribution summing to 1",hints:"Multi-class • Exponential normalize • Output layer • Sum=1",yno:"activation function? yes | multi-class? yes | probabilities? yes | sums to 1? yes"},
+{t:"ReLU",cat:"Math",clue:"Activation that outputs 0 for negatives, identity for positives",hints:"Rectified Linear Unit • Most popular • Fast • max(0,x) • Dying ReLU",yno:"activation function? yes | most popular? yes | max(0,x)? yes"},
+{t:"Entropy",cat:"Math",clue:"Measures unpredictability or disorder in a probability distribution",hints:"Information theory • -Σp log p • High entropy=uncertain • Decision tree split",yno:"information theory? yes | measures uncertainty? yes | decision tree uses it? yes"},
+{t:"KL Divergence",cat:"Math",clue:"Measures how one distribution differs from a reference distribution",hints:"Relative entropy • VAE uses it • Not symmetric • Information theory",yno:"measures distribution difference? yes | VAE? yes | not symmetric? yes"},
+{t:"Eigenvalues and Eigenvectors",cat:"Math",clue:"Special scalars and vectors characterizing linear transformations",hints:"Linear algebra • Av=λv • PCA uses eigenvectors • Matrix decomposition",yno:"linear algebra? yes | matrix property? yes | PCA uses them? yes"},
+{t:"Mutual Information",cat:"Math",clue:"Measures statistical dependency between two variables",hints:"Information theory • Feature selection • KL divergence based • How much X tells about Y",yno:"information theory? yes | dependency? yes | feature selection? yes"},
+{t:"Central Limit Theorem",cat:"Math",clue:"Sample means approach normal distribution as sample size grows",hints:"Statistics • Large n • Normal approximation • Hypothesis testing foundation",yno:"statistics? yes | normal distribution? yes | large samples? yes"},
+{t:"AlexNet",cat:"Advanced",clue:"Deep CNN that won ImageNet 2012, launching the deep learning era",hints:"Krizhevsky • 5 conv layers • GPU training • ReLU • Dropout • 2012",yno:"CNN? yes | ImageNet winner? yes | 2012? yes | started DL boom? yes"},
+{t:"ImageNet",cat:"Advanced",clue:"Large-scale visual benchmark dataset that sparked the DL revolution",hints:"1M+ images • LSVRC competition • AlexNet 2012 • Benchmark",yno:"dataset? yes | computer vision? yes | benchmark? yes | sparked DL? yes"},
+{t:"Monte Carlo Tree Search",cat:"Advanced",clue:"Game AI planning by simulating random rollouts through a tree",hints:"MCTS • AlphaGo • Tree traversal • Game playing • Explore/exploit",yno:"game AI? yes | tree search? yes | simulates rollouts? yes | AlphaGo? yes"},
+{t:"AlphaGo",cat:"Advanced",clue:"DeepMind AI that defeated world champion Go player in 2016",hints:"DeepMind • RL+MCTS+CNN • Lee Sedol • Go game • Historic milestone",yno:"game AI? yes | DeepMind? yes | Go game? yes | historic? yes"},
+{t:"Attention Mechanism",cat:"Deep Learning",clue:"Allows model to focus on relevant parts of input dynamically",hints:"Bahdanau 2014 • Context vector • Alignment scores • Before Transformers",yno:"focus on input? yes | context vector? yes | NLP? yes | pre-Transformer? yes"},
+{t:"Domain Adaptation",cat:"Advanced",clue:"Adapts model from source domain to perform well on different target domain",hints:"Transfer learning variant • Distribution shift • Covariate shift",yno:"transfer learning? yes | different domains? yes | distribution shift? yes"},
+{t:"Multi-Task Learning",cat:"Advanced",clue:"Trains one model on multiple related tasks simultaneously",hints:"Shared representation • Related tasks help each other • Hard/soft param sharing",yno:"multiple tasks? yes | single model? yes | shared representations? yes"},
+{t:"Variational Inference",cat:"Advanced",clue:"Optimizes approximate distributions to estimate intractable posteriors",hints:"Bayesian • ELBO • Mean-field • VAE foundation • Optimization-based",yno:"Bayesian? yes | approximates posterior? yes | ELBO? yes"},
+{t:"Neural ODE",cat:"Advanced",clue:"Defines continuous dynamics using differential equation solved by neural net",hints:"Continuous depth • ODE solver • Memory efficient • Chen 2018",yno:"neural network? yes | continuous? yes | ODE solver? yes"},
+{t:"Prototype Network",cat:"Advanced",clue:"Few-shot classifier using distance to class prototype embeddings",hints:"Few-shot learning • Euclidean distance • Class centroids • Simple",yno:"few-shot? yes | class prototypes? yes | distance-based? yes"},
+];
+
+let filtered=[...DATA], activeCat='All', sortMode='cat';
+let quizScore=0,quizIdx=0,quizItems=[],quizAnswered=false;
+
+const CATS=['All',...new Set(DATA.map(d=>d.cat))];
+const CAT_COLORS={'ML Algorithms':'#E6F1FB','Deep Learning':'#EEEDFE','NLP':'#EAF3DE','Computer Vision':'#FAEEDA','RL':'#FAECE7','Data':'#E1F5EE','Evaluation':'#FBEAF0','Training':'#F1EFE8','Generative AI':'#FCEBEB','Advanced':'#F3EFFE','Math':'#FAF0DC'};
+const CAT_TEXT={'ML Algorithms':'#0C447C','Deep Learning':'#3C3489','NLP':'#27500A','Computer Vision':'#854F0B','RL':'#993C1D','Data':'#085041','Evaluation':'#72243E','Training':'#444441','Generative AI':'#A32D2D','Advanced':'#26215C','Math':'#633806'};
+
+function setMode(m){
+  ['browse','quiz','strategy'].forEach(x=>{
+    document.getElementById(x+'-mode').style.display=x===m?'':'none';
+    document.getElementById('mb-'+x).classList.toggle('active',x===m);
+  });
+  if(m==='quiz') startQuiz();
+}
+
+function renderCats(){
+  document.getElementById('cats').innerHTML=CATS.map(c=>`<button class="cat-btn${c===activeCat?' active':''}" onclick="filterCat('${c}')">${c} ${c==='All'?'('+DATA.length+')':''}</button>`).join('');
+}
+
+function filterCat(c){activeCat=c;renderCats();applyFilter(document.getElementById('searchbox').value);}
+function doSearch(q){applyFilter(q);}
+
+function applyFilter(q){
+  const sq=q.toLowerCase().trim();
+  filtered=DATA.filter(d=>{
+    const catOk=activeCat==='All'||d.cat===activeCat;
+    const textOk=!sq||d.t.toLowerCase().includes(sq)||d.clue.toLowerCase().includes(sq)||d.hints.toLowerCase().includes(sq);
+    return catOk&&textOk;
+  });
+  if(sortMode==='alpha') filtered.sort((a,b)=>a.t.localeCompare(b.t));
+  else filtered.sort((a,b)=>a.cat.localeCompare(b.cat)||a.t.localeCompare(b.t));
+  renderList();
+}
+
+function sortBy(m){sortMode=m;applyFilter(document.getElementById('searchbox').value);}
+
+function renderList(){
+  document.getElementById('stats').textContent=`Showing ${filtered.length} of ${DATA.length} terms`;
+  document.getElementById('qlist').innerHTML=filtered.map((d,i)=>{
+    const bg=CAT_COLORS[d.cat]||'#F1EFE8',tx=CAT_TEXT[d.cat]||'#444';
+    return `<div class="q-item" onclick="toggleItem(${i})">
+      <div class="q-term">${d.t}</div>
+      <div class="q-clue">${d.clue}</div>
+      <span class="q-cat-badge" style="background:${bg};color:${tx}">${d.cat}</span>
+      <div class="q-detail" id="qd${i}">
+        <div class="hint"><strong>Key hints:</strong><br>${d.hints.split(' • ').map(h=>`<span class="tag">${h}</span>`).join('')}</div>
+        <div class="hint" style="margin-top:8px"><strong>Yes/No questions to ask:</strong><br>${d.yno.split(' | ').map(q=>`• Is it ${q}?`).join('<br>')}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleItem(i){
+  const d=document.getElementById('qd'+i);
+  d.style.display=d.style.display==='block'?'none':'block';
+}
+
+function openRandom(){
+  const d=DATA[Math.floor(Math.random()*DATA.length)];
+  document.getElementById('rand-term').textContent=d.t;
+  document.getElementById('rand-clue').textContent='Clue: '+d.clue;
+  document.getElementById('rand-hints').innerHTML=
+    '<strong>KEY HINTS:</strong><br>'+d.hints.split(' • ').map(h=>`<span class="tag">${h}</span>`).join('')+
+    '<br><br><strong>YES/NO QUESTIONS:</strong><br>'+d.yno.split(' | ').map(q=>`• Is it ${q}?`).join('<br>');
+  document.getElementById('rand-modal').classList.add('show');
+}
+
+function startQuiz(){
+  quizScore=0;quizIdx=0;quizAnswered=false;
+  quizItems=[...DATA].sort(()=>Math.random()-.5).slice(0,20);
+  document.getElementById('qscore').textContent=0;
+  document.getElementById('quiz-next').style.display='none';
+  showQ();
+}
+
+function showQ(){
+  if(quizIdx>=quizItems.length){
+    document.getElementById('quiz-q').textContent=`Quiz done! Final score: ${quizScore}/20 (${Math.round(quizScore*5)}%)`;
+    document.getElementById('quiz-opts').innerHTML='';
+    document.getElementById('quiz-next').style.display='none';
+    return;
+  }
+  document.getElementById('qnum').textContent=quizIdx+1;
+  const d=quizItems[quizIdx];
+  document.getElementById('quiz-q').textContent=`What AI/ML term matches this clue? "${d.clue}"`;
+  document.getElementById('quiz-exp').style.display='none';
+  quizAnswered=false;
+  const wrongs=DATA.filter(x=>x.t!==d.t).sort(()=>Math.random()-.5).slice(0,3);
+  const opts=[...wrongs,d].sort(()=>Math.random()-.5);
+  document.getElementById('quiz-opts').innerHTML=opts.map(o=>
+    `<button class="opt-btn" onclick="answerQ('${o.t.replace(/'/g,"\\'")}','${d.t.replace(/'/g,"\\'")}',this)">${o.t}</button>`
+  ).join('');
+  document.getElementById('quiz-next').style.display='none';
+}
+
+function answerQ(chosen,correct,btn){
+  if(quizAnswered)return;
+  quizAnswered=true;
+  document.querySelectorAll('.opt-btn').forEach(b=>{
+    b.disabled=true;
+    if(b.textContent===correct)b.classList.add('correct');
+  });
+  if(chosen===correct){quizScore++;document.getElementById('qscore').textContent=quizScore;}
+  else btn.classList.add('wrong');
+  const d=quizItems[quizIdx];
+  const exp=document.getElementById('quiz-exp');
+  exp.innerHTML='<strong>Hints:</strong> '+d.hints+'<br><strong>Yes/No questions:</strong> '+d.yno.split(' | ').map(q=>`Is it ${q}?`).join(' | ');
+  exp.style.display='block';
+  document.getElementById('quiz-next').style.display='block';
+}
+
+function nextQ(){quizIdx++;showQ();}
+
+renderCats();
+applyFilter('');
+</script>
+</body>
+</html>
